@@ -8,7 +8,6 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap');
 
-  /* ПЕРЕМЕННЫЕ ТЕМ */
   :root {
     --bg: #ffffff;
     --card-bg: #f5f5f5;
@@ -59,7 +58,7 @@
   .theme-toggle { position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px; border-radius: 50%; background: var(--text); color: var(--bg); border: none; cursor: pointer; z-index: 9998; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: transform 0.3s; }
   .theme-toggle:hover { transform: scale(1.1); }
 
-  /* ШАПКА И МЕНЮ (НЕПРОБИВАЕМЫЙ STICKY) */
+  /* ШАПКА И МЕНЮ */
   .sticky-top { position: sticky; top: 0; z-index: 1000; background: var(--bg); transition: background 0.4s; }
   header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--border); }
   .logo { font-size: 20px; font-weight: 900; letter-spacing: -1px; cursor: pointer; }
@@ -89,12 +88,12 @@
   .hero .sub { font-size: 18px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 24px; }
   .hero p { font-size: 16px; color: var(--text-muted); max-width: 500px; margin: 0 auto; }
 
-  .main-container { padding: 24px; max-width: 1200px; margin: 0 auto; min-height: 50vh; }
+  .main-container { padding: 24px; max-width: 1200px; margin: 0 auto; min-height: 50vh; position: relative; z-index: 1; }
   .tab-content { display: none; }
   .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   
-  /* КАТАЛОГ И КАРТОЧКИ */
+  /* КАТАЛОГ */
   .catalog-header { padding: 40px 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
   .catalog-header h2 { font-size: 32px; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
   .size-guide-btn { background: transparent; border: 1px dashed var(--border); color: var(--text); padding: 8px 16px; font-family: var(--font); font-size: 12px; font-weight: 600; cursor: pointer; text-transform: uppercase; transition: all 0.2s; border-radius: 4px; }
@@ -104,7 +103,7 @@
   .filter-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 8px 16px; font-family: var(--font); font-size: 12px; font-weight: 600; cursor: pointer; text-transform: uppercase; transition: all 0.2s; border-radius: 4px; }
   .filter-btn.active, .filter-btn:hover { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
-  /* ЖЕЛЕЗОБЕТОННАЯ СЕТКА КАРТОЧЕК */
+  /* СЕТКА КАРТОЧЕК */
   .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
   @media(max-width: 480px) { .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
 
@@ -113,6 +112,7 @@
     padding: 20px; display: flex; flex-direction: column; 
     border: 1px solid var(--border); border-radius: 12px;
     transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative; z-index: 2;
   }
   .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: var(--text); }
   
@@ -132,7 +132,8 @@
   .text-page h2 { font-size: 32px; margin-bottom: 24px; text-align: center; font-weight: 900; text-transform: uppercase; }
   .text-page h3 { font-size: 20px; margin: 32px 0 12px; font-weight: 800; }
   .text-page p { font-size: 16px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
-  .text-page ul { font-size: 16px; color: var(--text-muted); line-height: 1.6; padding-left: 20px; margin-bottom: 16px; }
+  .text-page ul, .text-page ol { font-size: 16px; color: var(--text-muted); line-height: 1.6; padding-left: 20px; margin-bottom: 16px; }
+  .text-page li { margin-bottom: 8px; }
   
   .partners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
   .partner-card { border: 1px dashed var(--border); padding: 32px; text-align: center; color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center; min-height: 120px; border-radius: 12px; background: var(--card-bg); transition: border-color 0.3s; }
@@ -189,8 +190,8 @@
   .step-num { background: var(--accent); color: var(--accent-text); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; }
   .order-preview { background: var(--card-bg); padding: 16px; font-size: 14px; color: var(--text-muted); white-space: pre-wrap; margin-bottom: 20px; border: 1px solid var(--border); border-radius: 8px; }
 
-  /* ПОДВАЛ (ИНВЕРТИРОВАННЫЙ) */
-  footer { padding: 60px 24px; background: var(--text); color: var(--bg); text-align: center; transition: background 0.4s, color 0.4s; }
+  /* ПОДВАЛ */
+  footer { padding: 60px 24px; background: var(--text); color: var(--bg); text-align: center; transition: background 0.4s, color 0.4s; position: relative; z-index: 2; }
   .footer-logo { font-size: 24px; font-weight: 900; margin-bottom: 32px; color: var(--bg); letter-spacing: -1px; }
   .footer-links { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
   .footer-links a { color: var(--bg); text-decoration: none; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; padding: 10px 20px; border: 2px solid transparent; border-radius: 30px; transition: all 0.3s; opacity: 0.7; }
@@ -205,7 +206,6 @@
 </head>
 <body data-theme="light">
 
-<!-- КУРСОР И ФОН -->
 <div class="cursor-glow" id="cursorGlow"></div>
 <div class="toast-container" id="toastContainer"></div>
 <div class="bg-aurora" id="bgAurora">
@@ -214,11 +214,9 @@
   <div class="blob blob-3" id="blob3"></div>
 </div>
 
-<!-- ПЛАВАЮЩИЕ ЭЛЕМЕНТЫ -->
 <a href="https://t.me/KRAFT_UTOK" target="_blank" class="floating-support">✈️</a>
 <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
 
-<!-- ЛИПКАЯ ШАПКА И МЕНЮ -->
 <div class="sticky-top">
   <header>
     <div class="logo" onclick="switchTab('catalog', document.querySelectorAll('.tab-btn')[0])">KRAFT UTÓK</div>
@@ -245,11 +243,11 @@
     <button class="tab-btn" onclick="switchTab('partners', this)">Партнеры</button>
     <button class="tab-btn" onclick="switchTab('safety', this)">Безопасность</button>
     <button class="tab-btn" onclick="switchTab('delivery', this)">Доставка</button>
+    <button class="tab-btn" onclick="switchTab('return', this)">Возврат / Брак</button>
     <button class="tab-btn" onclick="switchTab('contacts', this)">Связь с нами</button>
   </div>
 </div>
 
-<!-- ГЕРОЙ -->
 <div class="hero" id="heroBlock">
   <div style="margin-bottom: 16px; font-family: monospace; font-size: 12px; letter-spacing: 1px;">© 2026 KRAFT UTÓK</div>
   <h1 class="huge">CRAFT & FLOW</h1>
@@ -257,9 +255,7 @@
   <p>Одежда, в которой ремесло встречает поток. Ограниченные дропы, оверсайз, унисекс.</p>
 </div>
 
-<!-- ОСНОВНОЙ КОНТЕЙНЕР -->
 <div class="main-container">
-  <!-- КАТАЛОГ -->
   <div id="tab-catalog" class="tab-content active">
     <div class="catalog-header">
       <h2>КАТАЛОГ</h2>
@@ -273,10 +269,172 @@
       <button class="filter-btn" onclick="filterProducts('sweatshirts', this)">Свитшоты</button>
       <button class="filter-btn" onclick="filterProducts('accessories', this)">Аксессуары</button>
     </div>
-    <div class="products-grid" id="productsGrid"></div>
+
+    <div class="products-grid" id="productsGrid">
+      
+      <!-- ФУТБОЛКИ -->
+      <div class="product-card" data-category="tshirts">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Футболка 1</h3>
+        <div class="product-price">1 990 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('t1', 'S', this)">S</button>
+          <button class="size-btn" onclick="selectSize('t1', 'M', this)">M</button>
+          <button class="size-btn" onclick="selectSize('t1', 'L', this)">L</button>
+          <button class="size-btn" onclick="selectSize('t1', 'XL', this)">XL</button>
+          <button class="size-btn" onclick="selectSize('t1', 'XXL', this)">XXL</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('t1', 'Футболка 1', 1990)">Добавить</button>
+      </div>
+
+      <div class="product-card" data-category="tshirts">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Футболка 2</h3>
+        <div class="product-price">1 990 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('t2', 'S', this)">S</button>
+          <button class="size-btn" onclick="selectSize('t2', 'M', this)">M</button>
+          <button class="size-btn" onclick="selectSize('t2', 'L', this)">L</button>
+          <button class="size-btn" onclick="selectSize('t2', 'XL', this)">XL</button>
+          <button class="size-btn" onclick="selectSize('t2', 'XXL', this)">XXL</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('t2', 'Футболка 2', 1990)">Добавить</button>
+      </div>
+
+      <div class="product-card" data-category="tshirts">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Футболка 3</h3>
+        <div class="product-price">1 990 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('t3', 'S', this)">S</button>
+          <button class="size-btn" onclick="selectSize('t3', 'M', this)">M</button>
+          <button class="size-btn" onclick="selectSize('t3', 'L', this)">L</button>
+          <button class="size-btn" onclick="selectSize('t3', 'XL', this)">XL</button>
+          <button class="size-btn" onclick="selectSize('t3', 'XXL', this)">XXL</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('t3', 'Футболка 3', 1990)">Добавить</button>
+      </div>
+
+      <!-- ХУДИ -->
+      <div class="product-card" data-category="hoodies">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Худи 1</h3>
+        <div class="product-price">3 990 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('h1', 'S', this)">S</button>
+          <button class="size-btn" onclick="selectSize('h1', 'M', this)">M</button>
+          <button class="size-btn" onclick="selectSize('h1', 'L', this)">L</button>
+          <button class="size-btn" onclick="selectSize('h1', 'XL', this)">XL</button>
+          <button class="size-btn" onclick="selectSize('h1', 'XXL', this)">XXL</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('h1', 'Худи 1', 3990)">Добавить</button>
+      </div>
+
+      <div class="product-card" data-category="hoodies">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Худи 2</h3>
+        <div class="product-price">3 990 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('h2', 'S', this)">S</button>
+          <button class="size-btn" onclick="selectSize('h2', 'M', this)">M</button>
+          <button class="size-btn" onclick="selectSize('h2', 'L', this)">L</button>
+          <button class="size-btn" onclick="selectSize('h2', 'XL', this)">XL</button>
+          <button class="size-btn" onclick="selectSize('h2', 'XXL', this)">XXL</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('h2', 'Худи 2', 3990)">Добавить</button>
+      </div>
+
+      <div class="product-card" data-category="hoodies">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Худи 3</h3>
+        <div class="product-price">3 990 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('h3', 'S', this)">S</button>
+          <button class="size-btn" onclick="selectSize('h3', 'M', this)">M</button>
+          <button class="size-btn" onclick="selectSize('h3', 'L', this)">L</button>
+          <button class="size-btn" onclick="selectSize('h3', 'XL', this)">XL</button>
+          <button class="size-btn" onclick="selectSize('h3', 'XXL', this)">XXL</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('h3', 'Худи 3', 3990)">Добавить</button>
+      </div>
+
+      <!-- СВИТШОТЫ -->
+      <div class="product-card" data-category="sweatshirts">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Свитшот 1</h3>
+        <div class="product-price">2 990 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('s1', 'S', this)">S</button>
+          <button class="size-btn" onclick="selectSize('s1', 'M', this)">M</button>
+          <button class="size-btn" onclick="selectSize('s1', 'L', this)">L</button>
+          <button class="size-btn" onclick="selectSize('s1', 'XL', this)">XL</button>
+          <button class="size-btn" onclick="selectSize('s1', 'XXL', this)">XXL</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('s1', 'Свитшот 1', 2990)">Добавить</button>
+      </div>
+
+      <div class="product-card" data-category="sweatshirts">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Свитшот 2</h3>
+        <div class="product-price">2 990 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('s2', 'S', this)">S</button>
+          <button class="size-btn" onclick="selectSize('s2', 'M', this)">M</button>
+          <button class="size-btn" onclick="selectSize('s2', 'L', this)">L</button>
+          <button class="size-btn" onclick="selectSize('s2', 'XL', this)">XL</button>
+          <button class="size-btn" onclick="selectSize('s2', 'XXL', this)">XXL</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('s2', 'Свитшот 2', 2990)">Добавить</button>
+      </div>
+
+      <div class="product-card" data-category="sweatshirts">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Свитшот 3</h3>
+        <div class="product-price">2 990 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('s3', 'S', this)">S</button>
+          <button class="size-btn" onclick="selectSize('s3', 'M', this)">M</button>
+          <button class="size-btn" onclick="selectSize('s3', 'L', this)">L</button>
+          <button class="size-btn" onclick="selectSize('s3', 'XL', this)">XL</button>
+          <button class="size-btn" onclick="selectSize('s3', 'XXL', this)">XXL</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('s3', 'Свитшот 3', 2990)">Добавить</button>
+      </div>
+
+      <!-- АКСЕССУАРЫ -->
+      <div class="product-card" data-category="accessories">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Аксессуар 1</h3>
+        <div class="product-price">1 500 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('a1', 'ONE SIZE', this)">ONE SIZE</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('a1', 'Аксессуар 1', 1500)">Добавить</button>
+      </div>
+
+      <div class="product-card" data-category="accessories">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Аксессуар 2</h3>
+        <div class="product-price">1 500 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('a2', 'ONE SIZE', this)">ONE SIZE</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('a2', 'Аксессуар 2', 1500)">Добавить</button>
+      </div>
+
+      <div class="product-card" data-category="accessories">
+        <div class="product-img-placeholder">Фото</div>
+        <h3 class="product-title">Аксессуар 3</h3>
+        <div class="product-price">1 500 ₽</div>
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize('a3', 'ONE SIZE', this)">ONE SIZE</button>
+        </div>
+        <button class="add-btn" onclick="addToCart('a3', 'Аксессуар 3', 1500)">Добавить</button>
+      </div>
+
+    </div>
   </div>
 
-  <!-- ПАРТНЕРЫ -->
   <div id="tab-partners" class="tab-content">
     <div class="text-page">
       <h2>🤝 НАШИ ПАРТНЕРЫ</h2>
@@ -292,7 +450,6 @@
     </div>
   </div>
 
-  <!-- БЕЗОПАСНОСТЬ -->
   <div id="tab-safety" class="tab-content">
     <div class="text-page">
       <h2>🔒 БЕЗОПАСНОСТЬ И ДАННЫЕ</h2>
@@ -304,7 +461,6 @@
     </div>
   </div>
 
-  <!-- ДОСТАВКА -->
   <div id="tab-delivery" class="tab-content">
     <div class="text-page">
       <h2>ДОСТАВКА И ОПЛАТА</h2>
@@ -320,7 +476,37 @@
     </div>
   </div>
 
-  <!-- СВЯЗЬ С НАМИ -->
+  <!-- НОВАЯ ВКЛАДКА: ВОЗВРАТ / БРАК -->
+  <div id="tab-return" class="tab-content">
+    <div class="text-page">
+      <h2>🔄 ВОЗВРАТ И ОБМЕН</h2>
+      <p style="text-align: center;">Мы хотим, чтобы вы были в восторге от покупки. Если что-то пошло не так — мы всегда готовы помочь.</p>
+      
+      <h3>1. Возврат товара надлежащего качества</h3>
+      <p>Вы можете вернуть или обменять товар в течение <b>14 дней</b> с момента получения, если он не подошел по размеру, фасону или цвету.</p>
+      <p><b>Условия для возврата:</b></p>
+      <ul>
+        <li>Товар не был в употреблении (не стирался, без следов носки, парфюма и косметики).</li>
+        <li>Сохранены все заводские бирки, ярлыки и оригинальная упаковка.</li>
+        <li>Сохранен чек об оплате (или скриншот перевода).</li>
+      </ul>
+      <p><i>* Обратите внимание: возврат товара надлежащего качества осуществляется за счет покупателя (стоимость обратной доставки не возвращается).</i></p>
+
+      <h3>2. Брак или ошибка в заказе</h3>
+      <p>Если вы обнаружили производственный брак (дырка, кривой шов, брак вышивки) или мы отправили вам не тот размер/цвет — <b>мы полностью компенсируем все расходы на доставку</b> (туда и обратно).</p>
+      
+      <h3>Как оформить возврат или обмен (Пошагово):</h3>
+      <ol>
+        <li><b>Напишите нам.</b> Свяжитесь с менеджером в Telegram (<a href="https://t.me/KRAFT_UTOK" target="_blank" style="color: var(--text); font-weight: bold;">@KRAFT_UTOK</a>) или ВКонтакте в течение 14 дней после получения.</li>
+        <li><b>Пришлите фото.</b> Укажите номер заказа и пришлите 1-2 фотографии товара (если это брак — четко сфотографируйте дефект).</li>
+        <li><b>Согласуйте отправку.</b> Мы подтвердим возврат и пришлем вам адрес склада и инструкцию по отправке (через СДЭК или Почту России).</li>
+        <li><b>Отправьте посылку.</b> Упакуйте вещь с бирками и отправьте ее по нашему адресу. После получения и проверки мы вернем деньги на вашу карту в течение 3-5 рабочих дней.</li>
+      </ol>
+
+      <p style="text-align: center; margin-top: 32px; font-weight: bold; font-size: 16px; color: var(--text);">Если у вас остались вопросы, всегда пишите нам — мы на связи! 🖤</p>
+    </div>
+  </div>
+
   <div id="tab-contacts" class="tab-content">
     <div class="text-page">
       <h2>СВЯЗЬ С НАМИ</h2>
@@ -335,7 +521,6 @@
   </div>
 </div>
 
-<!-- ПОДВАЛ -->
 <footer>
   <div class="footer-logo">KRAFT UTÓK</div>
   <div class="footer-links">
@@ -343,7 +528,8 @@
     <a href="#" onclick="switchTab('partners', document.querySelectorAll('.tab-btn')[1])">Партнеры</a>
     <a href="#" onclick="switchTab('safety', document.querySelectorAll('.tab-btn')[2])">Безопасность</a>
     <a href="#" onclick="switchTab('delivery', document.querySelectorAll('.tab-btn')[3])">Доставка</a>
-    <a href="#" onclick="switchTab('contacts', document.querySelectorAll('.tab-btn')[4])">Связь с нами</a>
+    <a href="#" onclick="switchTab('return', document.querySelectorAll('.tab-btn')[4])">Возврат / Брак</a>
+    <a href="#" onclick="switchTab('contacts', document.querySelectorAll('.tab-btn')[5])">Связь с нами</a>
   </div>
   <div class="legal">
     <b>ИП Козлов Денис Константинович</b><br>
@@ -353,7 +539,6 @@
   </div>
 </footer>
 
-<!-- КОРЗИНА -->
 <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
 <div class="cart-drawer" id="cartDrawer">
   <div class="cart-head">
@@ -373,7 +558,6 @@
   </div>
 </div>
 
-<!-- МОДАЛКА ОФОРМЛЕНИЯ -->
 <div class="modal-overlay" id="checkoutModal">
   <div class="modal">
     <button class="close-cart" style="position: absolute; top: 20px; right: 20px;" onclick="closeModal('checkoutModal')">×</button>
@@ -396,7 +580,6 @@
   </div>
 </div>
 
-<!-- МОДАЛКА РАЗМЕРНОЙ СЕТКИ -->
 <div class="modal-overlay" id="sizeGuideModal">
   <div class="modal">
     <button class="close-cart" style="position: absolute; top: 20px; right: 20px;" onclick="closeModal('sizeGuideModal')">×</button>
@@ -418,11 +601,11 @@
 </div>
 
 <script>
-  // Инициализация Telegram WebApp
-  const tg = window.Telegram.WebApp;
+  // Безопасная инициализация Telegram
+  const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) { tg.expand(); }
 
-  /* --- ФОН И КУРСОР --- */
+  // Инициализация фона и курсора
   const cursorGlow = document.getElementById('cursorGlow');
   const blob1 = document.getElementById('blob1');
   const blob2 = document.getElementById('blob2');
@@ -447,70 +630,10 @@
   }
   animateRing();
 
-  /* --- УВЕДОМЛЕНИЯ --- */
-  function showToast(message) {
-    const container = document.getElementById('toastContainer');
-    const toast = document.createElement('div');
-    toast.className = 'toast';
-    toast.innerHTML = `<span>✅</span> ${message}`;
-    container.appendChild(toast);
-    setTimeout(() => {
-      toast.style.animation = 'toastOut 0.3s forwards';
-      setTimeout(() => toast.remove(), 300);
-    }, 2500);
-  }
-
-  /* --- ТЕМА --- */
-  function toggleTheme() {
-    const body = document.body;
-    const btn = document.getElementById('themeBtn');
-    if (body.getAttribute('data-theme') === 'dark') {
-      body.setAttribute('data-theme', 'light'); btn.innerText = '🌙'; localStorage.setItem('theme', 'light');
-    } else {
-      body.setAttribute('data-theme', 'dark'); btn.innerText = '☀️'; localStorage.setItem('theme', 'dark');
-    }
-  }
-  const savedTheme = localStorage.getItem('theme') || 'light';
-  document.body.setAttribute('data-theme', savedTheme);
-  document.getElementById('themeBtn').innerText = savedTheme === 'dark' ? '☀️' : '🌙';
-
-  /* --- МАГАЗИН --- */
-  function createEmptyCard(category, index) {
-    return { 
-      id: `${category}_${index}`, 
-      category: category, 
-      name: 'Наименование', 
-      price: 0, 
-      sizes: category === 'accessories' ? ['ONE SIZE'] : ['S', 'M', 'L', 'XL', 'XXL'] 
-    };
-  }
-
-  const PRODUCTS = [
-    createEmptyCard('tshirts', 1), createEmptyCard('tshirts', 2), createEmptyCard('tshirts', 3),
-    createEmptyCard('hoodies', 1), createEmptyCard('hoodies', 2), createEmptyCard('hoodies', 3),
-    createEmptyCard('sweatshirts', 1), createEmptyCard('sweatshirts', 2), createEmptyCard('sweatshirts', 3),
-    createEmptyCard('accessories', 1), createEmptyCard('accessories', 2), createEmptyCard('accessories', 3)
-  ];
-
-  let cart = [], selectedSizes = {}, currentDiscount = 0;
-
-  function renderCard(p) {
-    const sizeBtns = p.sizes.map(s => `<button class="size-btn" onclick="selectSize('${p.id}', '${s}', this)">${s}</button>`).join('');
-    return `
-      <div class="product-card" data-category="${p.category}">
-        <div class="product-img-placeholder">Фото</div>
-        <h3 class="product-title">${p.name}</h3>
-        <div class="product-price">${p.price.toLocaleString('ru-RU')} ₽</div>
-        <div class="sizes">${sizeBtns}</div>
-        <button class="add-btn" onclick="addToCart('${p.id}')">Добавить</button>
-      </div>
-    `;
-  }
-
-  function renderProducts() {
-    const grid = document.getElementById('productsGrid');
-    if(grid) grid.innerHTML = PRODUCTS.map(p => renderCard(p)).join('');
-  }
+  /* --- КОРЗИНА И ТОВАРЫ --- */
+  let cart = [];
+  let selectedSizes = {}; 
+  let currentDiscount = 0;
 
   function selectSize(productId, size, btn) {
     selectedSizes[productId] = size;
@@ -518,14 +641,13 @@
     btn.classList.add('active');
   }
 
-  function addToCart(productId) {
-    const product = PRODUCTS.find(p => p.id === productId);
+  function addToCart(productId, productName, productPrice) {
     const size = selectedSizes[productId];
     if (!size) return showToast('Пожалуйста, выберите размер!');
     
     const existing = cart.find(item => item.id === productId && item.size === size);
     if (existing) existing.qty += 1;
-    else cart.push({ id: product.id, name: product.name, price: product.price, size: size, qty: 1 });
+    else cart.push({ id: productId, name: productName, price: productPrice, size: size, qty: 1 });
     
     updateCart();
     openCart();
@@ -643,7 +765,6 @@
     document.getElementById('tab-' + tabId).classList.add('active');
     if(btn) btn.classList.add('active');
     
-    // Скрываем/показываем hero
     const hero = document.getElementById('heroBlock');
     if (hero) {
         hero.style.display = (tabId === 'catalog') ? 'block' : 'none';
@@ -651,8 +772,34 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Инициализация
-  renderProducts();
+  /* --- УВЕДОМЛЕНИЯ --- */
+  function showToast(message) {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `<span>✅</span> ${message}`;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.animation = 'toastOut 0.3s forwards';
+      setTimeout(() => toast.remove(), 300);
+    }, 2500);
+  }
+
+  /* --- ТЕМА --- */
+  function toggleTheme() {
+    const body = document.body;
+    const btn = document.getElementById('themeBtn');
+    if (body.getAttribute('data-theme') === 'dark') {
+      body.setAttribute('data-theme', 'light'); btn.innerText = '🌙'; localStorage.setItem('theme', 'light');
+    } else {
+      body.setAttribute('data-theme', 'dark'); btn.innerText = '☀️'; localStorage.setItem('theme', 'dark');
+    }
+  }
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  document.body.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeBtn').innerText = savedTheme === 'dark' ? '☀️' : '🌙';
+
+  // Инициализация корзины при загрузке
   updateCart();
 </script>
 </body>
